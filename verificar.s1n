@@ -1,0 +1,95 @@
+# Comprobador de 27 coloraciones sin libros · S1N-PROG.
+# R(B_{n-d},B_n) >= 4n-2d+1. Diferencia d = 3: n = 25, 31, 32, 34, 35, 36, 38, 39, 40, 41, 43, 44 y 45; d = 4: n par de 18 a 44.
+# Ejecutar desde la carpeta de los 27 testigos. Sin bibliotecas de Ramsey.
+define exigir(valor,motivo):
+    si no valor:
+        muestra ["RECHAZADO",motivo]
+        termina(2)
+define vector(n):
+    sea v=[]
+    para i de 1 a n:
+        agrega(v,0)
+    devuelve v
+define conjunto(f,etiqueta,m):
+    sea v=vector(m)
+    sea n=0
+    para linea en parte(texto_archivo(f),"\n"):
+        sea ts=parte(linea," ")
+        si largo(ts)==0:
+            sigue
+        si ts[0]!=etiqueta:
+            sigue
+        para k de 1 a largo(ts)-1:
+            sea i=numero(ts[k])
+            exigir(i>=0 y i<m y texto(i)==ts[k],"residuo invalido")
+            exigir(v[i]==0,"residuo repetido")
+            v[i]=1
+            n=n+1
+    exigir(n>0,"conjunto vacio")
+    devuelve v
+define cabecera(f,n,m,d):
+    sea ls=parte(texto_archivo(f),"\n")
+    exigir(largo(ls)==6 y ls[5]=="","numero de lineas")
+    exigir(ls[0]=="n "+texto(n) y ls[1]=="m "+texto(m) y ls[2]=="d "+texto(d),"cabecera")
+    sea fa=parte(ls[3]," ")
+    sea fb=parte(ls[4]," ")
+    exigir(fa[0]=="A" y fb[0]=="B","etiquetas")
+sea casos=[]
+para n en [25,31,32,34,35,36,38,39,40,41,43,44,45]:
+    agrega(casos,[3,n])
+para n en [18,20,22,24,26,28,30,32,34,36,38,40,42,44]:
+    agrega(casos,[4,n])
+para caso en casos:
+    sea d=caso[0]
+    sea n=caso[1]
+    sea m=2*n-d
+    sea v=2*m
+    sea f="witness_gap"+texto(d)+"_n"+texto(n)+".txt"
+    cabecera(f,n,m,d)
+    sea interior=conjunto(f,"A",m)
+    sea cruce=conjunto(f,"B",m)
+    exigir(interior[0]==0,"lazo en A")
+    para i de 1 a m-1:
+        exigir(interior[i]==interior[m-i],"A asimetrica")
+    # 1 rojo, 0 azul. Se construyen las dos direcciones por separado.
+    sea t=[]
+    para i de 0 a v-1:
+        sea fila=[]
+        para j de 0 a v-1:
+            sea valor=-1
+            si i!=j:
+                si i//m==j//m:
+                    valor=interior[(v+j-i)%m]
+                    si i>=m:
+                        valor=1-valor
+                si no:
+                    valor=cruce[abs(j-i)%m]
+            agrega(fila,valor)
+        agrega(t,fila)
+    sea total=[0,0]
+    sea maximos=[0,0]
+    sea exceso=[0,0]
+    para i de 0 a v-1:
+        para j de 0 a v-1:
+            exigir(t[i][j]==t[j][i],"simetria de aristas")
+            si i==j:
+                exigir(t[i][j]==-1,"diagonal")
+                sigue
+            si j<i:
+                sigue
+            sea color=t[i][j]
+            exigir(color==0 o color==1,"color invalido")
+            sea paginas=0
+            para k de 0 a v-1:
+                si k!=i y k!=j y t[i][k]==color y t[j][k]==color:
+                    paginas=paginas+1
+            total[color]=total[color]+1
+            si paginas>maximos[color]:
+                maximos[color]=paginas
+            sea limite=n-1-d*color
+            si paginas>limite:
+                exceso[color]=exceso[color]+paginas-limite
+    exigir(total[0]+total[1]==m*(v-1),"numero de aristas")
+    muestra ["d",d,"n",n,"rojas",total[1],"maximo rojo",maximos[1],"azules",total[0],"maximo azul",maximos[0],"exceso",exceso]
+    exigir(exceso[0]==0 y exceso[1]==0,"libro prohibido")
+    muestra "VALIDO: R(B_"+texto(n-d)+",B_"+texto(n)+") >= "+texto(4*n-2*d+1)

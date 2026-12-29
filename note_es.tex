@@ -1,0 +1,325 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=0.85in,top=0.7in,bottom=0.8in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Veintisiete números de Ramsey de libros fuera de la diagonal},pdfauthor={Juan Luis Linares O.}}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}[theorem]{Lema}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+{\LARGE Veintisiete números de Ramsey de libros}\\[4pt]
+{\LARGE fuera de la diagonal}\\[7pt]
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+28 de diciembre de 2026
+\end{center}
+\begin{abstract}
+Damos coloraciones explícitas en rojo y azul que muestran que \(R(B_{n-3},B_n)=4n-5\) para \(n=25\), 31, 32, 34, 35, 36, 38, 39,
+40, 41, 43, 44 y 45, y que \(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par de 18 a 44. Nuestra aportación es la cota inferior; las
+cotas superiores correspondientes son de Ardila. Con los valores ya conocidos, la primera igualdad vale ahora para todo \(n\) de 15 a
+45 tal que \(n-1\) no sea un cuadrado, y la segunda para todo \(n\) par de 12 a 44. Las dos cotas de los veintisiete valores están
+formalizadas en Lean~4. Las coloraciones se hallaron con S1N, el sistema de búsqueda del autor.
+\end{abstract}
+
+\section{Los valores}
+El libro \(B_k\) consiste en \(k\) triángulos que comparten una arista, el lomo. \(R(B_s,B_t)\) es el menor \(N\) tal que toda
+coloración en rojo y azul de las aristas de \(K_N\) tiene un \(B_s\) rojo o un \(B_t\) azul.
+
+\begin{theorem}\label{main}
+\begin{enumerate}\itemsep0pt
+\item[(a)] \(R(B_{n-3},B_n)=4n-5\) para \(n=25\), 31, 32, 34, 35, 36, 38, 39, 40, 41, 43, 44, 45.
+\item[(b)] \(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par con \(18\le n\le44\).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Las cotas superiores.} Ardila demostró que \(R(B_{n-3},B_n)\le4n-5\) siempre que \(n-1\) no sea un cuadrado
+\cite[Teorema~1]{ArD}, y que \(R(B_{n-4},B_n)\le4n-7\) para todo \(n\ge4\) par con \(n\ne70\) \cite[Teorema~1]{Ar}. Cubren todos los
+casos de arriba.
+
+\paragraph{Lo que se sabía.} En los rangos de esta nota, Ardila obtuvo \(R(B_{n-3},B_n)=4n-5\) para \(n=16\), 20, 22 y 42
+\cite[Sección~3]{Ar}. El repositorio \cite{NV}, del 17 de diciembre de 2026, da la misma igualdad para \(n=15\), 18, 19, 21, 23, 24, 27, 28, 29,
+30 y 33, y \(R(B_{n-4},B_n)=4n-7\) para \(n=12\), 14 y 16, con demostraciones en Lean; los casos \(n=12\) y 14 están además en
+\cite{LB}. Nuestra búsqueda llegó también a esos catorce valores, después y por su cuenta; no los reclamamos. Junto con el
+teorema~\ref{main}, \(R(B_{n-3},B_n)=4n-5\) para todo \(15\le n\le45\) tal que \(n-1\) no sea un cuadrado, y
+\(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par con \(12\le n\le44\). Al 28 de diciembre de 2026 no hallamos publicación anterior de ninguno de los
+veintisiete valores del teorema~\ref{main} en las fuentes consultadas (el catálogo \cite{Ra}, arXiv, Zenodo y los repositorios públicos
+de GitHub); con gusto agregaremos la referencia que se nos haya escapado.
+
+\section{Las coloraciones}
+Sean \(d\ge0\) y \(m=2n-d\). Se toman dos copias \(\{X_i\}\), \(\{Y_i\}\) de \(\Z/m\Z\), dos conjuntos \(A,B\subseteq\Z/m\Z\) con
+\(A=-A\), \(0\notin A\) y \(|B|=n-d\), y se pintan de rojo exactamente
+\[
+X_iX_j \text{ si } j-i\in A,\qquad Y_iY_j \text{ si } j-i\notin A,\qquad X_iY_j \text{ si } j-i\in B .
+\]
+Así se colorea el grafo completo de \(2m=4n-2d\) vértices. El orden en \(j-i\) importa en las aristas cruzadas, porque \(B\) no tiene
+por qué ser simétrico. Los dos bloques circulantes se usan en \cite{LMPV,W}; Lidick\'y y otros observaron los bloques complementarios
+salvo isomorfismo \cite[\S3.3]{LMPV}, y Wesley impuso exactamente esa condición \cite[\S4.1]{W}. El criterio que sigue no es nuevo. Es la
+reducción de Ardila, enunciada en \cite[Lema~1]{ArD} para \(d=0\) y 2 y en \cite[Sección~3]{Ar} para \(d\) impar, y Henriksson lo
+enunció para bloques cíclicos y una diferencia cualquiera \cite[Sección~2]{He}, con aplicaciones a \(d=5\) y 6 \cite{He,HeS}. Las
+coloraciones de \cite{NV} tienen la misma forma. Incluimos la demostración para que la nota se baste sola.
+
+Para \(t\ne0\) sea \(c_S(t)=\#\{i\in S: i+t\in S\}\).
+\begin{lemma}\label{crit}
+La coloración no tiene \(B_{n-d}\) rojo ni \(B_n\) azul si y solo si, para todo \(t\ne0\),
+\(c_A(t)+c_B(t)\le n-d-1\) cuando \(t\in A\), y \(c_A(t)+c_B(t)\le 2|A|-n+1\) cuando \(t\notin A\).
+\end{lemma}
+\begin{proof}
+Por traslación basta tratar los lomos que siguen. Sea \(t\in A\). El lomo \(X_0X_t\) es rojo y tiene \(c_A(t)+c_B(t)\) páginas; el lomo
+\(Y_0Y_t\) es azul y tiene \(c_A(t)\) páginas entre los \(Y\) y \(m-2|B|+c_B(t)=d+c_B(t)\) entre los \(X\). Los lomos rojos admiten a lo
+sumo \(n-d-1\) páginas y los azules a lo sumo \(n-1\), así que ambas restricciones equivalen a \(c_A(t)+c_B(t)\le n-d-1\). Sea
+\(t\notin A\), \(t\ne0\). El lomo \(Y_0Y_t\) es rojo y tiene \(m-2|A|-2+c_A(t)+c_B(t)\) páginas, y \(X_0X_t\) es azul y tiene
+\((m-2|A|-2+c_A(t))+(d+c_B(t))\) páginas. Ambas restricciones equivalen a \(c_A(t)+c_B(t)\le2|A|-n+1\). Por último, para un lomo cruzado
+\(X_0Y_e\), los vértices \(X_x\) e \(Y_{e-x}\), \(x\ne0\), dan juntos exactamente una página del color del lomo si ese color es el de
+\(X_0Y_{e-x}\), y ninguna si no. Así, un lomo cruzado rojo tiene \(|B|-1=n-d-1\) páginas y uno azul tiene \(m-|B|-1=n-1\), ambos dentro
+de los límites.
+\end{proof}
+
+El teorema~\ref{main} se sigue de comprobar esa cantidad finita de desigualdades para los pares \((A,B)\) listados en el apéndice, junto
+con las cotas superiores de \cite{ArD,Ar}. En todos ellos \(|A|\) es el número par de \(\{n-2,n-3\}\) si \(d=3\), y \(|A|=n-3\) si
+\(d=4\). El recuento sobre todas las aristas confirma el resultado. Los límites son \(n-d-1\) páginas rojas y \(n-1\) azules, y todos los
+casos alcanzan ambos, ya en las aristas cruzadas.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+\(d\) & \(n\) & \(R\) & Vértices & Aristas rojas & Máx.\ pág.\ rojas & Aristas azules & Máx.\ pág.\ azules\\
+\midrule
+3 & 25 & 95 & 94 & 2115 & 21 & 2256 & 24\\
+3 & 31 & 119 & 118 & 3363 & 27 & 3540 & 30\\
+3 & 32 & 123 & 122 & 3599 & 28 & 3782 & 31\\
+3 & 34 & 131 & 130 & 4095 & 30 & 4290 & 33\\
+3 & 35 & 135 & 134 & 4355 & 31 & 4556 & 34\\
+3 & 36 & 139 & 138 & 4623 & 32 & 4830 & 35\\
+3 & 38 & 147 & 146 & 5183 & 34 & 5402 & 37\\
+3 & 39 & 151 & 150 & 5475 & 35 & 5700 & 38\\
+3 & 40 & 155 & 154 & 5775 & 36 & 6006 & 39\\
+3 & 41 & 159 & 158 & 6083 & 37 & 6320 & 40\\
+3 & 43 & 167 & 166 & 6723 & 39 & 6972 & 42\\
+3 & 44 & 171 & 170 & 7055 & 40 & 7310 & 43\\
+3 & 45 & 175 & 174 & 7395 & 41 & 7656 & 44\\
+\midrule
+4 & 18 & 65 & 64 & 944 & 13 & 1072 & 17\\
+4 & 20 & 73 & 72 & 1206 & 15 & 1350 & 19\\
+4 & 22 & 81 & 80 & 1500 & 17 & 1660 & 21\\
+4 & 24 & 89 & 88 & 1826 & 19 & 2002 & 23\\
+4 & 26 & 97 & 96 & 2184 & 21 & 2376 & 25\\
+4 & 28 & 105 & 104 & 2574 & 23 & 2782 & 27\\
+4 & 30 & 113 & 112 & 2996 & 25 & 3220 & 29\\
+4 & 32 & 121 & 120 & 3450 & 27 & 3690 & 31\\
+4 & 34 & 129 & 128 & 3936 & 29 & 4192 & 33\\
+4 & 36 & 137 & 136 & 4454 & 31 & 4726 & 35\\
+4 & 38 & 145 & 144 & 5004 & 33 & 5292 & 37\\
+4 & 40 & 153 & 152 & 5586 & 35 & 5890 & 39\\
+4 & 42 & 161 & 160 & 6200 & 37 & 6520 & 41\\
+4 & 44 & 169 & 168 & 6846 & 39 & 7182 & 43\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Búsqueda, comprobación y créditos}
+\paragraph{Búsqueda.} Dieciséis pares salieron de una búsqueda local que mueve elementos de \(A\) y de \(B\). En ocho casos la búsqueda se
+limitó a pares invariantes al multiplicar por algún \(g\) módulo \(m\), es decir, \(gA=A\) y \(gB=B\): \((d,n,g)=(3,34,16)\), \((3,39,26)\), \((3,40,23)\), \((3,44,4)\), \((4,38,17)\), \((4,40,45)\), \((4,42,9)\) y \((4,44,25)\).
+Los tres restantes, \(n=41\), 43 y 45 con \(d=3\), resistieron esa búsqueda. Se hallaron fijando un conjunto \(A\) cada vez y
+aplicando, en cada paso, el mejor de todos los canjes permitidos en \(B\). Las búsquedas se hicieron con S1N, un sistema de software que el autor desarrolla para
+búsqueda y optimización. El código de búsqueda no se incluye; las demostraciones no dependen de él.
+
+\paragraph{Comprobación.} \texttt{GapBooks.lean} demuestra las dos cotas de los veintisiete valores. Sus cotas superiores están demostradas para
+todo \(n\ge3\) tal que \(n-1\) no sea un cuadrado cuando \(d=3\), y para todo \(n\ge5\) par con \(n\ne70\) cuando \(d=4\). Esas cotas
+tenían una demostración formal anterior, de NeoKazuya \cite{NK}, con una condición aritmética sobre \(n\) cuando \(d=4\); Laserbear \cite{Las}
+también formalizó cotas superiores de números de Ramsey de libros. El archivo usa solo los axiomas habituales de Lean y Mathlib, y se comprobó
+con Lean 4.29.1 y la revisión \texttt{5e932f97dd25} de Mathlib. Otros dos programas, en Python y en S1N-PROG, examinan todas las aristas de
+las veintisiete coloraciones.
+
+\paragraph{Créditos.} La misma receta con otras diferencias dio los valores de \cite{Li}. Dos asistentes de IA, Claude y OpenAI Codex,
+participaron en las búsquedas, la formalización, las revisiones y la redacción. El autor dirigió el trabajo y responde por su contenido.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{ArD} D. Ardila, Unconditional infinite families of diagonal and off-diagonal book Ramsey numbers, repositorio público
+(2026). \href{https://github.com/nihilist-narwhal/book-ramsey-diag}{github.com/nihilist-narwhal/book-ramsey-diag}, commit f12abc6.
+\bibitem{Ar} D. Ardila, Sharp bounds, universal partial-spread families, and extremal dichotomies for off-diagonal book Ramsey
+numbers, repositorio público (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-offdiag}{github.com/nihilist-narwhal/book-ramsey-offdiag}, commit ab622b5.
+\bibitem{He} A. Henriksson, Two cyclic blocks for book Ramsey numbers at gaps five and six, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25566059}{doi:10.5281/zenodo.25566059}.
+\bibitem{HeS} A. Henriksson, Seven book Ramsey numbers at a difference of five pages, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25566031}{doi:10.5281/zenodo.25566031}.
+\bibitem{Las} Laserbear, Prove upper bounds for book Ramsey numbers in Lean, Leaps in Bounds, pull request 589 (2026).
+\href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{github.com/daniel-munro/leaps-in-bounds/pull/589}.
+\bibitem{LB} Leaps in Bounds, repositorio público (2026), pull requests
+\href{https://github.com/daniel-munro/leaps-in-bounds/pull/574}{574} (9vhwud-max) y
+\href{https://github.com/daniel-munro/leaps-in-bounds/pull/695}{695} (iFrav).
+\bibitem{LMPV} B. Lidick\'y, G. McKinley, F. Pfender y S. Van Overberghe, Small Ramsey numbers for books, wheels, and
+generalizations, \emph{Electron. J. Combin.} \textbf{32}(4) (2025), Paper No.~4.64.
+\href{https://doi.org/10.37236/13577}{doi:10.37236/13577}.
+\bibitem{Li} J.~L. Linares O., Seventeen book Ramsey numbers, and a limit of a product construction, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25731471}{doi:10.5281/zenodo.25731471}.
+\bibitem{NK} NeoKazuya, Book Ramsey: \(R(B_8,B_{11})\le39\) in Lean, from general gap-3 and gap-4 theorems, Leaps in Bounds, pull request
+203 (2026). \href{https://github.com/daniel-munro/leaps-in-bounds/pull/203}{github.com/daniel-munro/leaps-in-bounds/pull/203}.
+\bibitem{NV} 9vhwud-max (cuenta de GitHub; el texto nombra como autor a ChatGPT), Fourteen exact off-diagonal book Ramsey numbers, repositorio
+público (17 de diciembre de 2026). \href{https://github.com/9vhwud-max/book-ramsey-certificates}{github.com/9vhwud-max/book-ramsey-certificates}, commit 2a35fb8.
+\bibitem{Ra} S.~P. Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, catálogo DS1.
+\href{https://doi.org/10.37236/21}{doi:10.37236/21}.
+\bibitem{W} W.~J. Wesley, Lower bounds for book Ramsey numbers, \emph{Discrete Math.} \textbf{349}(5) (2026), Paper No.~114913.
+\href{https://doi.org/10.1016/j.disc.2025.114913}{doi:10.1016/j.disc.2025.114913}.
+\end{thebibliography}
+
+\appendix
+\section{Los conjuntos}
+Aquí \(m=2n-d\). Las mismas listas están en los archivos \texttt{witness\_gapD\_nN.txt}.
+{\footnotesize
+\begin{verbatim}
+d = 3, n = 25, m = 47
+A = {1, 3, 6, 9, 10, 13, 18, 19, 20, 21, 23, 24, 26, 27, 28, 29, 34, 37, 38, 41, 44, 46}
+B = {0, 1, 4, 6, 12, 13, 14, 16, 17, 18, 19, 22, 23, 25, 27, 28, 30, 34, 38, 39, 45, 46}
+
+d = 3, n = 31, m = 59
+A = {2, 4, 6, 13, 14, 15, 16, 17, 19, 20, 21, 24, 26, 29, 30, 33, 35, 38, 39, 40, 42, 43,
+     44, 45, 46, 53, 55, 57}
+B = {1, 2, 3, 5, 8, 9, 11, 13, 14, 15, 18, 19, 22, 26, 29, 34, 38, 39, 40, 41, 43, 46, 48,
+     49, 54, 55, 56, 57}
+
+d = 3, n = 32, m = 61
+A = {5, 7, 9, 10, 11, 13, 14, 17, 18, 19, 20, 25, 26, 28, 30, 31, 33, 35, 36, 41, 42, 43,
+     44, 47, 48, 50, 51, 52, 54, 56}
+B = {0, 1, 3, 4, 5, 8, 12, 13, 16, 18, 21, 28, 30, 32, 33, 34, 40, 41, 43, 44, 45, 47, 48,
+     50, 51, 53, 54, 55, 60}
+
+d = 3, n = 34, m = 65
+A = {1, 2, 3, 4, 8, 9, 10, 12, 14, 16, 17, 25, 26, 29, 30, 32, 33, 35, 36, 39, 40, 48, 49,
+     51, 53, 55, 56, 57, 61, 62, 63, 64}
+B = {1, 4, 5, 7, 8, 12, 13, 15, 16, 17, 18, 22, 26, 27, 28, 33, 35, 37, 39, 40, 42, 45, 47,
+     49, 52, 55, 58, 61, 62, 63, 64}
+
+d = 3, n = 35, m = 67
+A = {2, 3, 4, 12, 15, 16, 18, 20, 21, 22, 23, 24, 26, 29, 31, 33, 34, 36, 38, 41, 43, 44,
+     45, 46, 47, 49, 51, 52, 55, 63, 64, 65}
+B = {6, 8, 9, 10, 11, 14, 15, 19, 20, 21, 23, 26, 27, 30, 31, 35, 37, 39, 41, 42, 44, 45,
+     48, 49, 50, 51, 52, 54, 58, 61, 64, 65}
+
+d = 3, n = 36, m = 69
+A = {3, 4, 6, 7, 10, 12, 13, 15, 16, 17, 18, 20, 25, 27, 31, 32, 33, 36, 37, 38, 42, 44, 49,
+     51, 52, 53, 54, 56, 57, 59, 62, 63, 65, 66}
+B = {4, 6, 7, 10, 11, 15, 16, 17, 18, 20, 21, 22, 24, 25, 26, 28, 29, 30, 32, 34, 41, 43,
+     44, 45, 46, 50, 53, 57, 58, 59, 61, 67, 68}
+
+d = 3, n = 38, m = 73
+A = {1, 3, 4, 6, 8, 16, 17, 20, 21, 23, 26, 27, 28, 29, 31, 34, 35, 36, 37, 38, 39, 42, 44,
+     45, 46, 47, 50, 52, 53, 56, 57, 65, 67, 69, 70, 72}
+B = {1, 2, 7, 8, 11, 14, 15, 20, 22, 23, 24, 25, 26, 28, 29, 30, 32, 34, 36, 38, 39, 42, 47,
+     48, 49, 50, 51, 54, 58, 63, 64, 65, 67, 69, 70}
+
+d = 3, n = 39, m = 75
+A = {5, 6, 7, 9, 11, 12, 14, 15, 19, 20, 21, 22, 24, 28, 31, 32, 33, 36, 39, 42, 43, 44, 47,
+     51, 53, 54, 55, 56, 60, 61, 63, 64, 66, 68, 69, 70}
+B = {0, 5, 7, 10, 12, 13, 14, 18, 19, 20, 23, 24, 25, 27, 28, 31, 32, 33, 34, 35, 36, 38,
+     42, 44, 48, 50, 51, 53, 54, 55, 56, 59, 64, 66, 70, 73}
+
+d = 3, n = 40, m = 77
+A = {2, 3, 5, 7, 8, 12, 14, 18, 20, 21, 26, 27, 28, 29, 30, 31, 32, 34, 38, 39, 43, 45, 46,
+     47, 48, 49, 50, 51, 56, 57, 59, 63, 65, 69, 70, 72, 74, 75}
+B = {0, 1, 4, 7, 8, 11, 12, 13, 15, 16, 20, 22, 23, 24, 25, 28, 30, 31, 34, 36, 37, 39, 40,
+     44, 45, 50, 58, 60, 62, 67, 68, 70, 71, 72, 73, 74, 75}
+
+d = 3, n = 41, m = 79
+A = {6, 8, 9, 11, 12, 14, 15, 18, 20, 22, 24, 25, 29, 30, 33, 34, 35, 36, 37, 42, 43, 44,
+     45, 46, 49, 50, 54, 55, 57, 59, 61, 64, 65, 67, 68, 70, 71, 73}
+B = {2, 3, 4, 5, 6, 8, 9, 13, 15, 16, 20, 21, 23, 30, 32, 34, 35, 38, 40, 43, 45, 46, 47,
+     48, 49, 53, 54, 55, 56, 59, 63, 65, 67, 68, 69, 72, 76, 77}
+
+d = 3, n = 43, m = 83
+A = {3, 4, 6, 7, 8, 10, 13, 15, 19, 23, 25, 28, 31, 32, 33, 36, 37, 38, 39, 40, 43, 44, 45,
+     46, 47, 50, 51, 52, 55, 58, 60, 64, 68, 70, 73, 75, 76, 77, 79, 80}
+B = {4, 6, 7, 9, 11, 12, 13, 14, 20, 21, 22, 23, 26, 27, 31, 35, 37, 38, 40, 41, 43, 44, 45,
+     46, 48, 49, 50, 54, 56, 57, 59, 64, 65, 66, 68, 69, 70, 72, 76, 80}
+
+d = 3, n = 44, m = 85
+A = {2, 6, 8, 10, 11, 13, 14, 15, 18, 24, 25, 29, 31, 32, 33, 34, 38, 39, 40, 41, 42, 43,
+     44, 45, 46, 47, 51, 52, 53, 54, 56, 60, 61, 67, 70, 71, 72, 74, 75, 77, 79, 83}
+B = {0, 2, 5, 8, 10, 14, 17, 20, 21, 29, 30, 31, 32, 34, 35, 37, 39, 40, 43, 45, 46, 50, 51,
+     54, 55, 56, 57, 58, 62, 63, 65, 68, 69, 71, 73, 75, 78, 80, 81, 82, 84}
+
+d = 3, n = 45, m = 87
+A = {1, 3, 6, 7, 8, 10, 11, 17, 18, 19, 20, 23, 24, 25, 29, 32, 35, 39, 40, 42, 43, 44, 45,
+     47, 48, 52, 55, 58, 62, 63, 64, 67, 68, 69, 70, 76, 77, 79, 80, 81, 84, 86}
+B = {0, 1, 7, 9, 13, 14, 15, 16, 17, 18, 20, 22, 23, 25, 26, 28, 30, 32, 33, 34, 40, 43, 44,
+     45, 46, 48, 49, 52, 53, 54, 55, 56, 57, 60, 63, 64, 67, 69, 74, 77, 83, 85}
+
+d = 4, n = 18, m = 32
+A = {2, 4, 9, 10, 11, 13, 14, 16, 18, 19, 21, 22, 23, 28, 30}
+B = {2, 3, 4, 7, 9, 10, 12, 13, 17, 20, 23, 24, 25, 26}
+
+d = 4, n = 20, m = 36
+A = {2, 5, 6, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23, 25, 30, 31, 34}
+B = {3, 4, 5, 6, 13, 14, 17, 18, 20, 22, 23, 26, 27, 29, 32, 34}
+
+d = 4, n = 22, m = 40
+A = {3, 7, 9, 10, 12, 13, 14, 18, 19, 20, 21, 22, 26, 27, 28, 30, 31, 33, 37}
+B = {3, 7, 8, 10, 11, 12, 15, 17, 19, 22, 25, 30, 33, 35, 36, 37, 38, 39}
+
+d = 4, n = 24, m = 44
+A = {2, 6, 7, 9, 12, 13, 15, 19, 20, 21, 22, 23, 24, 25, 29, 31, 32, 35, 37, 38, 42}
+B = {2, 7, 10, 12, 14, 18, 19, 21, 22, 25, 30, 31, 32, 33, 36, 37, 38, 39, 41, 42}
+
+d = 4, n = 26, m = 48
+A = {2, 3, 4, 7, 8, 11, 13, 15, 20, 21, 23, 24, 25, 27, 28, 33, 35, 37, 40, 41, 44, 45, 46}
+B = {3, 6, 9, 11, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 29, 32, 34, 35, 36, 38, 43, 45}
+
+d = 4, n = 28, m = 52
+A = {1, 6, 7, 8, 9, 10, 11, 14, 16, 19, 20, 22, 26, 30, 32, 33, 36, 38, 41, 42, 43, 44, 45,
+     46, 51}
+B = {0, 2, 4, 7, 8, 14, 21, 22, 25, 26, 27, 30, 31, 32, 36, 38, 39, 40, 42, 43, 45, 47, 50,
+     51}
+
+d = 4, n = 30, m = 56
+A = {3, 4, 5, 6, 9, 10, 12, 14, 15, 17, 21, 25, 27, 28, 29, 31, 35, 39, 41, 42, 44, 46, 47,
+     50, 51, 52, 53}
+B = {0, 1, 2, 3, 4, 6, 7, 8, 13, 18, 20, 21, 23, 29, 30, 33, 34, 36, 41, 45, 46, 49, 50, 52,
+     54, 55}
+
+d = 4, n = 32, m = 60
+A = {2, 5, 7, 8, 9, 10, 11, 12, 15, 18, 19, 20, 24, 26, 30, 34, 36, 40, 41, 42, 45, 48, 49,
+     50, 51, 52, 53, 55, 58}
+B = {3, 4, 6, 7, 9, 11, 12, 14, 15, 17, 18, 20, 22, 26, 27, 29, 30, 31, 33, 35, 38, 39, 40,
+     47, 52, 53, 54, 59}
+
+d = 4, n = 34, m = 64
+A = {1, 2, 4, 5, 8, 9, 10, 11, 13, 15, 23, 24, 25, 28, 31, 32, 33, 36, 39, 40, 41, 49, 51,
+     53, 54, 55, 56, 59, 60, 62, 63}
+B = {2, 3, 6, 8, 9, 10, 14, 18, 20, 21, 22, 23, 27, 28, 29, 30, 32, 34, 35, 37, 39, 41, 45,
+     48, 51, 52, 54, 56, 57, 62}
+
+d = 4, n = 36, m = 68
+A = {2, 3, 5, 6, 7, 8, 9, 12, 14, 15, 22, 23, 27, 28, 30, 32, 34, 36, 38, 40, 41, 45, 46,
+     53, 54, 56, 59, 60, 61, 62, 63, 65, 66}
+B = {0, 3, 5, 12, 13, 15, 16, 22, 25, 29, 32, 33, 34, 35, 37, 39, 40, 41, 43, 44, 45, 46,
+     48, 52, 55, 56, 57, 60, 62, 65, 66, 67}
+
+d = 4, n = 38, m = 72
+A = {1, 2, 3, 5, 7, 8, 10, 13, 16, 17, 20, 21, 24, 25, 26, 27, 34, 36, 38, 45, 46, 47, 48,
+     51, 52, 55, 56, 59, 62, 64, 65, 67, 69, 70, 71}
+B = {0, 5, 6, 8, 12, 13, 14, 18, 19, 21, 22, 25, 27, 28, 29, 30, 33, 35, 42, 44, 45, 46, 55,
+     57, 59, 60, 61, 62, 64, 65, 66, 67, 69, 71}
+
+d = 4, n = 40, m = 76
+A = {1, 3, 5, 6, 10, 16, 17, 18, 21, 24, 26, 27, 30, 31, 33, 34, 35, 36, 38, 40, 41, 42, 43,
+     45, 46, 49, 50, 52, 55, 58, 59, 60, 66, 70, 71, 73, 75}
+B = {0, 2, 3, 5, 6, 7, 9, 11, 13, 14, 17, 19, 22, 25, 26, 27, 29, 30, 31, 32, 39, 40, 42,
+     48, 52, 53, 57, 58, 59, 60, 61, 66, 71, 72, 73, 75}
+
+d = 4, n = 42, m = 80
+A = {2, 3, 6, 10, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 29, 31, 32, 38, 39, 40, 41, 42,
+     48, 49, 51, 53, 54, 55, 56, 58, 59, 60, 62, 64, 65, 70, 74, 77, 78}
+B = {0, 1, 2, 3, 9, 10, 15, 16, 18, 21, 25, 27, 29, 30, 32, 33, 35, 40, 42, 44, 48, 52, 55,
+     57, 58, 60, 61, 62, 64, 65, 68, 69, 70, 71, 75, 76, 78, 79}
+
+d = 4, n = 44, m = 84
+A = {3, 8, 9, 11, 12, 13, 19, 21, 22, 23, 24, 26, 27, 29, 31, 32, 35, 36, 38, 40, 42, 44,
+     46, 48, 49, 52, 53, 55, 57, 58, 60, 61, 62, 63, 65, 71, 72, 73, 75, 76, 81}
+B = {0, 2, 3, 4, 6, 7, 8, 9, 12, 16, 21, 22, 24, 27, 28, 29, 32, 35, 36, 44, 46, 47, 48, 49,
+     50, 53, 54, 57, 58, 59, 60, 64, 65, 66, 72, 74, 75, 77, 81, 83}
+\end{verbatim}
+}
+\end{document}
