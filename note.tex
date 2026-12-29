@@ -14,12 +14,13 @@
 {\LARGE Twenty-seven off-diagonal book Ramsey numbers}\\[7pt]
 {\large Juan Luis Linares O.}\\[2pt]
 {\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
-28 December 2026
+28 December 2026 \quad(version 2)
 \end{center}
 \begin{abstract}
 We give explicit red--blue colorings showing that \(R(B_{n-3},B_n)=4n-5\) for \(n=25\), 31, 32, 34, 35, 36, 38, 39, 40, 41, 43, 44
-and 45, and that \(R(B_{n-4},B_n)=4n-7\) for every even \(n\) from 18 to 44. Our contribution is the lower bound; the matching
-upper bounds are due to Ardila. With the values already known, the first equality now holds for every \(n\) from 15 to 45 such that
+and 45, and that \(R(B_{n-4},B_n)=4n-7\) for every even \(n\) from 18 to 44. The matching
+upper bounds are due to Ardila. Fifteen of the lower bounds were published earlier by latenights054; we found no earlier publication of the
+other twelve, \(n=35\), 39, 40, 41, 43, 44, 45 in the first series and \(n=36\), 38, 40, 42, 44 in the second. With the values already known, the first equality now holds for every \(n\) from 15 to 45 such that
 \(n-1\) is not a square, and the second for every even \(n\) from 12 to 44. Both bounds of the twenty-seven values are
 formalised in Lean~4. The colorings were found with S1N, the author's search system.
 \end{abstract}
@@ -43,9 +44,14 @@ red--blue coloring of the edges of \(K_N\) has a red \(B_s\) or a blue \(B_t\).
 and 33, and \(R(B_{n-4},B_n)=4n-7\) for \(n=12\), 14 and 16, with Lean proofs; the cases \(n=12\) and 14 are also in \cite{LB}. Our search
 reached these fourteen values too, later and independently; we do not claim them. Together with Theorem~\ref{main},
 \(R(B_{n-3},B_n)=4n-5\) for every \(15\le n\le45\) with \(n-1\) not a square, and \(R(B_{n-4},B_n)=4n-7\) for every even
-\(12\le n\le44\). As of 28 December 2026 we found no earlier publication of any of the twenty-seven values of Theorem~\ref{main} in the
-sources we consulted (the dynamic survey \cite{Ra}, arXiv, Zenodo and public GitHub repositories); we would be glad to add a
-reference we missed.
+\(12\le n\le44\). 
+\paragraph{Correction to version 1.} Version 1 of this note stated that we had found no earlier publication of any of the twenty-seven values of
+Theorem~\ref{main}. That was wrong for fifteen of them. The deposit \cite{La}, of 20 December 2026, gives explicit graphs for \(n=25\), 31, 32, 34,
+36 and 38 in part (a) and for every even \(n\) from 18 to 34 in part (b), together with the fourteen values of \cite{NV}. We missed it.
+We rechecked its 52 graphs and all are correct. Our search reached those fifteen values later and independently; we do
+not claim them. As of 28 December 2026 we found no earlier publication of the other twelve, namely \(n=35\), 39, 40, 41, 43, 44 and 45 in part (a) and
+\(n=36\), 38, 40, 42 and 44 in part (b), in the sources we consulted (the dynamic survey \cite{Ra}, arXiv, Zenodo and public GitHub
+repositories).
 
 \section{The colorings}
 Let \(d\ge0\) and \(m=2n-d\). Take two copies \(\{X_i\}\), \(\{Y_i\}\) of \(\Z/m\Z\), two sets \(A,B\subseteq\Z/m\Z\) with
@@ -143,6 +149,8 @@ numbers, public repository (2026). \href{https://github.com/nihilist-narwhal/boo
 \href{https://doi.org/10.5281/zenodo.25566059}{doi:10.5281/zenodo.25566059}.
 \bibitem{HeS} A. Henriksson, Seven book Ramsey numbers at a difference of five pages, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.25566031}{doi:10.5281/zenodo.25566031}.
+\bibitem{La} latenights054, 52 book Ramsey certificates and a Hadamard criterion at gap three, Zenodo (20 December 2026).
+\href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/zenodo.25462864}.
 \bibitem{Las} Laserbear, Prove upper bounds for book Ramsey numbers in Lean, Leaps in Bounds, pull request 589 (2026).
 \href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{github.com/daniel-munro/leaps-in-bounds/pull/589}.
 \bibitem{LB} Leaps in Bounds, public repository (2026), pull requests

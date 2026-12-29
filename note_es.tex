@@ -16,12 +16,13 @@
 {\LARGE fuera de la diagonal}\\[7pt]
 {\large Juan Luis Linares O.}\\[2pt]
 {\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
-28 de diciembre de 2026
+28 de diciembre de 2026 \quad(versión 2)
 \end{center}
 \begin{abstract}
 Damos coloraciones explícitas en rojo y azul que muestran que \(R(B_{n-3},B_n)=4n-5\) para \(n=25\), 31, 32, 34, 35, 36, 38, 39,
-40, 41, 43, 44 y 45, y que \(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par de 18 a 44. Nuestra aportación es la cota inferior; las
-cotas superiores correspondientes son de Ardila. Con los valores ya conocidos, la primera igualdad vale ahora para todo \(n\) de 15 a
+40, 41, 43, 44 y 45, y que \(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par de 18 a 44. Las
+cotas superiores correspondientes son de Ardila. Quince de las cotas inferiores las publicó antes latenights054; de las otras doce no hallamos
+publicación anterior: \(n=35\), 39, 40, 41, 43, 44, 45 en la primera serie y \(n=36\), 38, 40, 42, 44 en la segunda. Con los valores ya conocidos, la primera igualdad vale ahora para todo \(n\) de 15 a
 45 tal que \(n-1\) no sea un cuadrado, y la segunda para todo \(n\) par de 12 a 44. Las dos cotas de los veintisiete valores están
 formalizadas en Lean~4. Las coloraciones se hallaron con S1N, el sistema de búsqueda del autor.
 \end{abstract}
@@ -46,9 +47,14 @@ casos de arriba.
 30 y 33, y \(R(B_{n-4},B_n)=4n-7\) para \(n=12\), 14 y 16, con demostraciones en Lean; los casos \(n=12\) y 14 están además en
 \cite{LB}. Nuestra búsqueda llegó también a esos catorce valores, después y por su cuenta; no los reclamamos. Junto con el
 teorema~\ref{main}, \(R(B_{n-3},B_n)=4n-5\) para todo \(15\le n\le45\) tal que \(n-1\) no sea un cuadrado, y
-\(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par con \(12\le n\le44\). Al 28 de diciembre de 2026 no hallamos publicación anterior de ninguno de los
-veintisiete valores del teorema~\ref{main} en las fuentes consultadas (el catálogo \cite{Ra}, arXiv, Zenodo y los repositorios públicos
-de GitHub); con gusto agregaremos la referencia que se nos haya escapado.
+\(R(B_{n-4},B_n)=4n-7\) para todo \(n\) par con \(12\le n\le44\). 
+\paragraph{Corrección de la versión 1.} La versión 1 de esta nota decía que no habíamos hallado publicación anterior de ninguno de los veintisiete
+valores del teorema~\ref{main}. Eso era falso para quince de ellos. El depósito \cite{La}, del 20 de diciembre de 2026, da grafos explícitos para
+\(n=25\), 31, 32, 34, 36 y 38 en la parte (a) y para todo \(n\) par de 18 a 34 en la parte (b), además de los catorce valores de \cite{NV}.
+Se nos pasó. Volvimos a comprobar sus 52 grafos y todos son correctos. Nuestra búsqueda llegó a esos quince valores después y por su cuenta; no
+los reclamamos. Al 28 de diciembre de 2026 no hallamos publicación anterior de los otros doce, que son \(n=35\), 39, 40, 41, 43, 44 y 45 en la parte (a) y
+\(n=36\), 38, 40, 42 y 44 en la parte (b), en las fuentes consultadas (el catálogo \cite{Ra}, arXiv, Zenodo y los repositorios públicos de
+GitHub).
 
 \section{Las coloraciones}
 Sean \(d\ge0\) y \(m=2n-d\). Se toman dos copias \(\{X_i\}\), \(\{Y_i\}\) de \(\Z/m\Z\), dos conjuntos \(A,B\subseteq\Z/m\Z\) con
@@ -146,6 +152,8 @@ numbers, repositorio público (2026). \href{https://github.com/nihilist-narwhal/
 \href{https://doi.org/10.5281/zenodo.25566059}{doi:10.5281/zenodo.25566059}.
 \bibitem{HeS} A. Henriksson, Seven book Ramsey numbers at a difference of five pages, Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.25566031}{doi:10.5281/zenodo.25566031}.
+\bibitem{La} latenights054, 52 book Ramsey certificates and a Hadamard criterion at gap three, Zenodo (20 de diciembre de 2026).
+\href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/zenodo.25462864}.
 \bibitem{Las} Laserbear, Prove upper bounds for book Ramsey numbers in Lean, Leaps in Bounds, pull request 589 (2026).
 \href{https://github.com/daniel-munro/leaps-in-bounds/pull/589}{github.com/daniel-munro/leaps-in-bounds/pull/589}.
 \bibitem{LB} Leaps in Bounds, repositorio público (2026), pull requests
